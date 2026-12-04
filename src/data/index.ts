@@ -131,4 +131,10 @@ export const writings: Writing[] = [
     date: "2026-09-16",
     description: "A month of building, breaking, and almost shipping a broken CTF for Phoenix 3.0.",
   },
+  {
+    slug: "lets-go-post-qunatum",
+    title: "Y'all . lets go post-quantum",
+    date: "2026-12-04",
+    description: "The NSA and eight tech companies told the world to switch encryption. A plain-words guide to what happened, what remains unconfirmed, and who is already moving.",
+  }
 ];
