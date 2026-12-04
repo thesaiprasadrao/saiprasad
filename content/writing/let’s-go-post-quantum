@@ -1,0 +1,68 @@
+On December 2, the NSA told operators and vendors of US national security systems to speed up their move to a new kind of encryption [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). Late the same day, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a short joint statement backing that call [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). Anthropic, OpenAI and Google compete for the same customers. They signed the same page.
+
+The public has not seen what prompted it.
+
+## How the lock on your browser works
+
+You open a banking site. Your browser and the bank’s server need a shared secret to scramble the conversation, and eavesdroppers can watch the wire between them. They agree on the secret with public-key cryptography.
+
+Public-key cryptography works like a padlock the bank hands to any visitor. You snap it around your secret and send it back, and the bank holds the only key. The padlock works because some math is lopsided. Multiplying two huge prime numbers takes a computer a fraction of a second. Given only the product, finding the two primes would take the best known methods on ordinary computers longer than the universe has existed. RSA, a popular scheme, relies on that gap. Elliptic curves, including the curve25519 and P-256 curves named in this week’s reports, rely on a different lopsided problem.
+
+## The older threat: quantum computers
+
+In 1994, mathematician Peter Shor described a quantum algorithm that makes both lopsided problems solvable in practical time. A large, error-free quantum computer running it would open today’s padlocks. No such machine exists yet, and researchers disagree on when one will.
+
+Attackers can start collecting today. Someone records encrypted traffic, stores it, and decrypts it years later once the tools exist. Security people call this “harvest now, decrypt later.” A medical record or a diplomatic cable that must stay secret for twenty years is at risk the day someone records it.
+
+## The fix: different lopsided math
+
+Post-quantum cryptography replaces those problems with ones that quantum computers are not known to solve. The leading family uses lattices. A lattice problem works on a grid of points stretching through hundreds of dimensions. Given a location in the empty space between points, you have to find the nearest grid point, and the search takes too long to be practical once the dimensions climb that high. In 2024, NIST, the US standards agency, published its first standards built on this idea. Many systems now run an old method and a new one together, so an attacker has to beat both.
+
+## What changed this week
+
+This week’s warning centers on AI. The NSA said frontier AI companies disclosed to the government discoveries that affect some of the cryptography in use today [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). The NSA, the White House cyber office and CISA said the disclosures do not present an immediate threat [[2]](https://www.pymnts.com/cybersecurity/2026/tech-giants-urge-companies-to-adopt-post-quantum-cryptography/).
+
+The public does not know what the labs found. One report, from a person familiar with the situation and unconfirmed by officials, says the research could let attackers break curve25519 and P-256 sooner than expected, with no date attached [[3]](https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556). Cloudflare’s cryptography team analyzed the research that is public on December 1 and concluded it does not affect cryptography in use today [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). Cloudflare’s CEO, Matthew Prince, said his company received a briefing [[2]](https://www.pymnts.com/cybersecurity/2026/tech-giants-urge-companies-to-adopt-post-quantum-cryptography/) and suggested the new standards deserve the name “post-AI” instead of post-quantum [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). Days of social media rumors that AI had cracked an older encryption standard came first, and none of the outlets I read has confirmed them [[4]](https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning).
+
+- **Confirmed:** The NSA issued the guidance, eight companies backed it on December 2, and officials say there is no immediate threat.
+- **Unknown:** What the labs found and which systems it affects.
+- **Unconfirmed:** The reports about specific curves and the rumors about a cracked standard.
+
+## Why the rush
+
+Switching cryptography takes years. Browsers and servers must update, certificate authorities must issue new kinds of certificates, and each depends on the others, so one slow link holds up the rest. A company that waits for proof of a break starts a multi-year project with attackers already ahead.
+
+The NSA’s order covers US national security systems [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). For other organizations, the joint statement is advice with no deadline attached [[7]](https://pasqualepillitteri.it/en/news/38758/eight-big-tech-post-quantum-statement-no-deadline).
+
+## Who has already moved
+
+Some companies started years ago and have dates. Others have promised to hurry without naming one.
+
+- **Cloudflare** began its migration in 2019, and 73% of browser connections to its network now use post-quantum encryption [[1]](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). In April it set 2029 as its target for being fully post-quantum. On December 3 it moved the target to 2027, citing AI-accelerated research [[5]](https://blog.cloudflare.com/project-quantum-leap/)[[6]](https://www.trendingtopics.eu/cloudflare-quantum-safe-2027/).
+- **Google** targets 2029 for completing its migration and says Android 17 will ship ML-DSA signatures [[7]](https://pasqualepillitteri.it/en/news/38758/eight-big-tech-post-quantum-statement-no-deadline).
+- **Microsoft** brought its Quantum Safe Program forward in June and aims to have products and services on post-quantum cryptography by 2029 [[7]](https://pasqualepillitteri.it/en/news/38758/eight-big-tech-post-quantum-statement-no-deadline).
+- **Apple** added post-quantum protection to iMessage in 2024 [[9]](https://thequantuminsider.com/2026/08/07/post-quantum-cryptography-timelines/), and **Signal** shipped its own version [[8]](https://quantumzeitgeist.com/top-post-quantum-cryptography-companies/).
+- **Amazon Web Services** added hybrid post-quantum TLS to its key management service in 2024 and extended it to Certificate Manager and Secrets Manager in early 2026 [[8]](https://quantumzeitgeist.com/top-post-quantum-cryptography-companies/).
+- **Governments** are following. Poland’s digital affairs minister signed a recommendation for a national migration plan, Australia’s signals agency said it needs to accelerate preparations [[3]](https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556), and the European Commission targets 2030 for critical infrastructure [[6]](https://www.trendingtopics.eu/cloudflare-quantum-safe-2027/).
+
+In the sources I checked, Amazon, Apple, Oracle, OpenAI and Anthropic have not published a finish date. Check their own security blogs before you quote one.
+
+## What you can do
+
+Keep browsers, operating systems and server software up to date, since vendors ship the new algorithms through updates. If you write software, avoid hard-coding a single algorithm so you can swap it later.
+
+The details will keep shifting. The labs have not said what they found, and Cloudflare moved its own date eight months after setting it. Treat the dates in this post as current on December 4 and check the sources below.
+
+*Disclosure: Anthropic, one of the companies that signed, makes the AI assistant I used while researching this post.*
+
+## Sources
+
+1. [The Hacker News, “NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries”](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html)
+2. [PYMNTS, “Tech Giants Urge Companies to Adopt Post-Quantum Cryptography”](https://www.pymnts.com/cybersecurity/2026/tech-giants-urge-companies-to-adopt-post-quantum-cryptography/)
+3. [NBC News, “Tech giants issue urgent call to advance encryption over AI advances”](https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556)
+4. [Al Jazeera, “Tech giants urge shift to post-quantum encryption after US gov’t warning”](https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning)
+5. [Cloudflare Blog, “Cloudflare will be fully post-quantum in 2027”](https://blog.cloudflare.com/project-quantum-leap/)
+6. [Trending Topics, “Cloudflare Aims to Be Quantum-Safe by 2027”](https://www.trendingtopics.eu/cloudflare-quantum-safe-2027/)
+7. [Pasquale Pillitteri, “Eight big tech firms sign a post-quantum cryptography statement with no deadline”](https://pasqualepillitteri.it/en/news/38758/eight-big-tech-post-quantum-statement-no-deadline)
+8. [Quantum Zeitgeist, “Post-quantum cryptography companies for security teams”](https://quantumzeitgeist.com/top-post-quantum-cryptography-companies/)
+9. [The Quantum Insider, “Post-Quantum Cryptography Timelines: When Will Organizations Migrate?”](https://thequantuminsider.com/2026/08/07/post-quantum-cryptography-timelines/)
