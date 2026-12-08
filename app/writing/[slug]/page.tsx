@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import NobodyReadsFixedStuff from "@/content/writing/nobody-reads-fixed-stuff.mdx";
 import AiJailbreakCtf from "@/content/writing/ai-jailbreak-ctf.mdx";
+import LetsGoPostQuantum from "@/content/writing/lets-go-post-quantum.mdx";
 
 const contentBySlug: Record<string, () => React.ReactNode> = {
   "nobody-reads-fixed-stuff": () => <NobodyReadsFixedStuff />,
@@ -42,7 +43,7 @@ export default function WritingPost({ params }: Props) {
         letterSpacing: "0.04em",
         marginBottom: 36,
       }}>
-        <Link href="/" style={{ color: "var(--muted)", textDecoration: "none" }}>saiprasadrao.dev</Link>
+        <Link href="/" style={{ color: "var(--muted)", textDecoration: "none" }}>saiprasadrao.in</Link>
         {" / "}
         <Link href="/writing" style={{ color: "var(--muted)", textDecoration: "none" }}>writing</Link>
         {` / ${post.slug}`}
