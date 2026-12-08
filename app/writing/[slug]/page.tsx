@@ -11,6 +11,7 @@ import LetsGoPostQuantum from "@/content/writing/lets-go-post-quantum.mdx";
 const contentBySlug: Record<string, () => React.ReactNode> = {
   "nobody-reads-fixed-stuff": () => <NobodyReadsFixedStuff />,
   "ai-jailbreak-ctf": () => <AiJailbreakCtf />,
+  "lets-go-post-quantum": () => <LetsGoPostQuantum />,
 };
 
 type Props = { params: { slug: string } };
