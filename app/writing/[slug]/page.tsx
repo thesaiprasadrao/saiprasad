@@ -7,11 +7,13 @@ import type { Metadata } from "next";
 import NobodyReadsFixedStuff from "@/content/writing/nobody-reads-fixed-stuff.mdx";
 import AiJailbreakCtf from "@/content/writing/ai-jailbreak-ctf.mdx";
 import LetsGoPostQuantum from "@/content/writing/lets-go-post-quantum.mdx";
+import AreWeLosingControl from "@/content/writing/are-we-losing-control.mdx";
 
 const contentBySlug: Record<string, () => React.ReactNode> = {
   "nobody-reads-fixed-stuff": () => <NobodyReadsFixedStuff />,
   "ai-jailbreak-ctf": () => <AiJailbreakCtf />,
   "lets-go-post-quantum": () => <LetsGoPostQuantum />,
+  "are-we-losing-control": () => <AreWeLosingControl />,
 };
 
 type Props = { params: { slug: string } };

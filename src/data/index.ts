@@ -136,5 +136,11 @@ export const writings: Writing[] = [
     title: "Y'all . lets go post-quantum",
     date: "2026-12-04",
     description: "The NSA and eight tech companies told the world to switch encryption.",
+  },
+  {
+    slug: "are-we-losing-control",
+    title: "Are we losing control?",
+    date: "2026-12-08",
+    description: "From tinkering with Android KitKat to custom ROMs, and why owning the hardware we buy feels less true every year.",
   }
 ];
