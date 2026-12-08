@@ -135,6 +135,6 @@ export const writings: Writing[] = [
     slug: "lets-go-post-quantum",
     title: "Y'all . lets go post-quantum",
     date: "2026-12-04",
-    description: "The NSA and eight tech companies told the world to switch encryption. A plain-words guide to what happened, what remains unconfirmed, and who is already moving.",
+    description: "The NSA and eight tech companies told the world to switch encryption.",
   }
 ];
