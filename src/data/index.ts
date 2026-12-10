@@ -142,5 +142,11 @@ export const writings: Writing[] = [
     title: "Are we losing control?",
     date: "2026-12-08",
     description: "From tinkering with Android KitKat to custom ROMs, and why owning the hardware we buy feels less true every year.",
+  },
+  {
+    slug: "system-one-models-are-real",
+    title: "System One models are real. I burned a lot of compute to find out.",
+    date: "2026-12-09",
+    description: "I doubted Jev’s 193.6x faster, 444.6x cheaper claims, then spent a lot of compute testing System One models.",
   }
 ];

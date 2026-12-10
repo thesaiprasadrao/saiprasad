@@ -8,12 +8,14 @@ import NobodyReadsFixedStuff from "@/content/writing/nobody-reads-fixed-stuff.md
 import AiJailbreakCtf from "@/content/writing/ai-jailbreak-ctf.mdx";
 import LetsGoPostQuantum from "@/content/writing/lets-go-post-quantum.mdx";
 import AreWeLosingControl from "@/content/writing/are-we-losing-control.mdx";
+import SystemOneModelsAreReal from "@/content/writing/system-one-models-are-real.mdx";
 
 const contentBySlug: Record<string, () => React.ReactNode> = {
   "nobody-reads-fixed-stuff": () => <NobodyReadsFixedStuff />,
   "ai-jailbreak-ctf": () => <AiJailbreakCtf />,
   "lets-go-post-quantum": () => <LetsGoPostQuantum />,
   "are-we-losing-control": () => <AreWeLosingControl />,
+  "system-one-models-are-real": () => <SystemOneModelsAreReal />,
 };
 
 type Props = { params: { slug: string } };

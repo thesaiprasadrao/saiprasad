@@ -1,0 +1,81 @@
+I am probably late to the party on this one, as I was testing this thoroughly in the little free time I get apart from my work.
+
+When Jev first came out, I was suspicious of the claims they made up front. “444.6x cheaper and 193.6x faster inference than the frontier models”? Those numbers sounded crazy.
+
+I remember it was almost impossible to test it from the TypeSafe lab, because their playground kept crashing under the traffic. Then, within a week or less, we got a plethora of decision models, even ones with open weights, from different labs and individual researchers, even the mayor put his one out.
+
+Jokes aside, as of today there are plenty of options to try, and my favorite pick without any doubt is the one from the vLLM Semantic Router team, vllm-sr. They’ve done it quite right and seem pretty proud of it, so do check out [vllm-sr.ai](https://vllm-sr.ai/).
+
+When I found out they were putting it out for free, I was pumped and did a hell of a lot of testing. God forgive me for all the compute I wasted on silly things.
+
+## What is a System One model?
+
+An LLM writes tokens one at a time. A System One model doesn’t write anything. The name borrows from fast, instinctive “System 1” thinking: you give the model a state and some typed questions, and it answers in a single pass.
+
+No parsing, no hallucinated fields. Any decision model lists three question types:
+
+- **Choice:** Route a request or pick among 2–255 actions. Output: selected ID and probability distribution.
+- **Noul:** Check a condition against supplied evidence. Output: P(true).
+- **Score:** Apply 2–10 ordered rubric descriptions. Output: expected index and distribution.
+
+## The claims vs. the receipts
+
+TypeSafe AI introduced Jev on 15 September 2026 and pitched it as 40–400x cheaper and 20–200x faster than frontier LLMs. Independent numbers are lower, but still big. A paper on a CV-screening task, [Fast, Cheap, and Fair?](https://arxiv.org/pdf/2611.04510), measured Jev as 24–33x faster and 5–68x cheaper than the generative models it compared against. Another team, in [Evaluating and Benchmarking the System One Model Jev](https://arxiv.org/pdf/2609.37647), ran 346,009 requests across 37 datasets for under $10.
+
+In percentage terms, the CV-screening result works out to roughly 80–98% cheaper and 96–97% faster. So the headline is closer to true than I expected: “90% cheaper” sits comfortably inside that range, and “99% faster” is a little generous on that task. The numbers swing a lot by task, which is the real lesson.
+
+The Jev numbers in this post come from TypeSafe and those papers, not from my own runs.
+
+## How I tested
+
+I split my runs in two, because they measure different things.
+
+- **Local:** quantized GGUF models, all on the same M2 Air, median over 15 runs.
+- **Hosted:** the vllm-sr cloud API, called over the internet, so every number includes the network round trip from where I ran it. Read these as “what you’d see calling it from a laptop”, not as pure model speed.
+
+Both sets of results are latency only. I did not run a labeled accuracy benchmark, and I’ll come back to why that matters.
+
+## Local results: how fast is “fast”?
+
+- **d1-omni-600M** — 0.407 GB · Q8_0; median **14 ms**; range 14–15 ms.
+- **Laya** — 0.449 GB · Q8_0; median **29 ms**; range 21–117 ms.
+- **Julia-1** — 0.168 GB · Q8_0; median **49 ms**; range 48–51 ms.
+- **d1-3B** — 1.674 GB · Q4_K_M; median **60 ms**; range 59–61 ms.
+- **Kev-4B** — 3.033 GB · Q4_K_M; median **230 ms**; range 229–239 ms.
+- **lev** — 3.032 GB · Q4_K_M; median **266 ms**; range 263–323 ms.
+- **Whittle-Reflex-25B-A3B** — 15.672 GB · Q4_K_M; median **2.74 s**; range 2.32–2.98 s.
+
+Three things stood out:
+
+- **“System One” is a spectrum.** The fastest model answers in 14 ms and the slowest in 2.74 s, about 200x apart, and both get called decision models.
+- **Size doesn’t predict speed.** Julia-1 is the smallest file in the list but is slower than both Laya and d1-omni-600M. At the same quantization, d1-3B (60 ms) is about 4x faster than Kev-4B (230 ms).
+- **Laya is the jittery one.** Its 21–117 ms range is the only wide spread here. Everything else is tight, which matters if you care about tail latency.
+
+## Hosted results: vllm-sr cloud
+
+- **d3-flash:** median 301 ms; range 267–329 ms; first request 1,201 ms.
+- **d3-ultra:** median 285 ms; range 276–307 ms; first request 873 ms.
+
+- **Flash and ultra are effectively tied.** Ultra’s median is 16 ms lower and its range is tighter, but the ranges overlap. The surprise is that “flash” isn’t the faster one.
+- **The first request is the real cost.** It takes about 3–4x the median. If you call this from a serverless function or a rarely hit endpoint, that matters more than the steady-state number. I haven’t isolated whether it’s cold start or connection setup.
+- **About 300 ms is a different story from 14 ms.** It’s close to what Kev-4B and lev took locally. A good chunk of that is probably network round trip, so the hosted numbers say more about the path than the model.
+
+## What I didn’t measure
+
+Latency without accuracy is half a benchmark, so here is what others have found.
+
+- **Accuracy varies a lot between models.** On the vLLM team’s own table, Sol-2B scores 66.32 overall against Jev’s 81.05, across 54 tasks and 3,766 decisions. They also note that the category weights were chosen after seeing the results, which is a good reason to test on your own task before trusting any leaderboard.
+- **Confidence is not correctness.** The model card says so itself, and inputs are capped at 16,384 tokens.
+- **It doesn’t always help inside an agent.** In [Good Judgment, Bad Advice](https://arxiv.org/pdf/2610.24649), a Jev controller inside a coding agent was cheaper than a small LLM controller but about 22% pricier than a do-nothing placebo, with no detectable improvement in pass rate.
+
+## So which one?
+
+My pick is vllm-sr, and the reason isn’t raw accuracy, because Jev scores higher on the vLLM team’s own table. I picked it because it’s open and free, with a steady 285–300 ms in my hosted runs. The weights are Apache 2.0, the [free key](https://app.vllm-sr.ai/) gets you d3-ultra, d3-flash, vela3-turbo and vela3-flash, and you can run the open models yourself. It also sits in a growing open field, alongside Laya, Kev and Clef, as the [Hitchhiker’s Guide to System 1 Models](https://arxiv.org/pdf/2610.33775) maps out.
+
+If latency is your constraint, d1-omni-600M (14 ms) and Laya (29 ms) are where I’d start locally, and I wouldn’t call a 2.74 s model System One fast. Either way, check accuracy on your own data before you commit. If raw accuracy rules and you’re fine paying, evaluate Jev.
+
+## Where I’d start
+
+Start with a task where you currently use an LLM only to pick one of N options, like ticket routing or moderation. That’s where System One should pay off first.
+
+If you find a case where it falls apart, I’d like to hear about it.
