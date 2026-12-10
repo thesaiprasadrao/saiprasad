@@ -72,6 +72,25 @@ export default function WritingPost({ params }: Props) {
       </div>
 
       <Divider />
+      <section aria-labelledby="writing-feedback-heading" style={{ marginBottom: 32 }}>
+        <h2
+          id="writing-feedback-heading"
+          style={{
+            fontFamily: "'Geist Mono', monospace",
+            fontSize: "0.8rem",
+            fontWeight: 400,
+            color: "var(--muted)",
+            marginBottom: 8,
+          }}
+        >
+          A note
+        </h2>
+        <p style={{ fontSize: "0.9rem", marginBottom: 0 }}>
+          If you spot an error or think something could be clearer, I’d be grateful if you emailed me at{" "}
+          <a href="mailto:saiprasadrao1234@gmail.com">saiprasadrao1234@gmail.com</a>.
+        </p>
+      </section>
+      <Divider />
       <Footer />
     </div>
   );
